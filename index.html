@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Matemática · MTAE02</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161822;
+    --bg3: #1e2030;
+    --panel: #252840;
+    --accent1: #7eb8f7;
+    --accent2: #f7c948;
+    --accent3: #7ef7c0;
+    --accent4: #f78eb8;
+    --text: #e8eaf2;
+    --text2: #9ba3c2;
+    --border: #2e3150;
+    --radius: 12px;
+    --font-body: 'Nunito', sans-serif;
+    --font-math: 'Crimson Pro', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, #0f1117 0%, #1a1d35 50%, #0f1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 50%, rgba(126,184,247,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(126,247,192,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(126,184,247,0.12);
+    border: 1px solid rgba(126,184,247,0.3);
+    color: var(--accent1);
+    padding: 0.25rem 0.8rem;
+    border-radius: 99px;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: var(--font-math);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  header p {
+    color: var(--text2);
+    font-size: 1rem;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex-shrink: 0;
+    padding: 0.85rem 1.4rem;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent1); border-bottom-color: var(--accent1); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-label {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .section-num.s1 { background: rgba(126,184,247,0.15); color: var(--accent1); }
+  .section-num.s2 { background: rgba(247,201,72,0.15); color: var(--accent2); }
+  .section-num.s3 { background: rgba(126,247,192,0.15); color: var(--accent3); }
+  .section-label h2 {
+    font-family: var(--font-math);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* ─── THEORY CARDS ─── */
+  .theory-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    margin-bottom: 1.8rem;
+  }
+  .theory-block h3 {
+    font-family: var(--font-math);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent1);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .theory-block h3 .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent1); flex-shrink: 0;
+  }
+  .theory-block h3.y { color: var(--accent2); }
+  .theory-block h3.y .dot { background: var(--accent2); }
+  .theory-block h3.g { color: var(--accent3); }
+  .theory-block h3.g .dot { background: var(--accent3); }
+  .theory-block h3.p { color: var(--accent4); }
+  .theory-block h3.p .dot { background: var(--accent4); }
+  .theory-block p { color: var(--text2); margin-bottom: 0.8rem; }
+
+  /* ─── MATH DISPLAY ─── */
+  .math-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent1);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+  .math-box.yellow { border-left-color: var(--accent2); }
+  .math-box.green  { border-left-color: var(--accent3); }
+  .math-box.pink   { border-left-color: var(--accent4); }
+  .katex-display { margin: 0 !important; }
+
+  /* ─── SEGMENT SIMULATOR ─── */
+  .segment-demo {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    font-family: var(--font-mono);
+  }
+  .seg-controls { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+  .seg-controls label { color: var(--text2); font-size: 0.8rem; }
+  .seg-controls input[type=range] {
+    accent-color: var(--accent1);
+    width: 120px;
+  }
+  .seg-controls input[type=number] {
+    width: 80px;
+    background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 6px; padding: 0.3rem 0.5rem;
+    font-family: var(--font-mono); font-size: 0.85rem;
+  }
+  .seg-visual {
+    display: flex; align-items: center; gap: 0;
+    margin: 1rem 0;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .seg-part {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 500;
+    transition: all 0.4s;
+    border-right: 2px solid var(--bg);
+    min-width: 0; overflow: hidden;
+  }
+  .seg-part:last-child { border-right: none; }
+  .seg-part.widow { background: rgba(247,201,72,0.25); color: var(--accent2); }
+  .seg-part.child { background: rgba(126,184,247,0.18); color: var(--accent1); }
+  .seg-equation { color: var(--text); font-size: 0.85rem; margin-top: 0.8rem; }
+  .seg-result { 
+    margin-top: 0.8rem; padding: 0.8rem; 
+    background: rgba(126,247,192,0.08); border: 1px solid rgba(126,247,192,0.2);
+    border-radius: 8px; color: var(--accent3); font-size: 0.85rem;
+  }
+
+  /* ─── FORMULA LEGEND ─── */
+  .formula-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+  .legend-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .legend-sym {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent2);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+  .legend-desc { color: var(--text2); font-size: 0.82rem; line-height: 1.4; }
+
+  /* ─── CONVERSION TABLE ─── */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88rem; margin: 1rem 0;
+  }
+  th {
+    background: var(--panel);
+    color: var(--accent1);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(46,49,80,0.5);
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(126,184,247,0.04); }
+
+  /* ─── ACTIVITY CARDS ─── */
+  .act-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .act-header {
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+    cursor: pointer;
+    user-select: none;
+  }
+  .act-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .act-tag.q  { background: rgba(247,201,72,0.15); color: var(--accent2); border: 1px solid rgba(247,201,72,0.3); }
+  .act-tag.h  { background: rgba(126,184,247,0.15); color: var(--accent1); border: 1px solid rgba(126,184,247,0.3); }
+  .act-tag.r  { background: rgba(126,247,192,0.15); color: var(--accent3); border: 1px solid rgba(126,247,192,0.3); }
+  .act-header h4 { font-family: var(--font-math); font-size: 1.05rem; flex: 1; }
+  .toggle-icon { color: var(--text2); font-size: 1rem; transition: transform 0.3s; }
+  .act-body { padding: 1.5rem; display: none; }
+  .act-body.open { display: block; }
+
+  .step {
+    display: flex; gap: 1rem;
+    margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(126,184,247,0.12);
+    color: var(--accent1);
+    font-family: var(--font-mono); font-size: 0.72rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 0.1rem;
+  }
+  .step-content { flex: 1; }
+  .step-content p { color: var(--text2); margin-bottom: 0.5rem; font-size: 0.92rem; }
+
+  .answer-box {
+    background: rgba(126,247,192,0.07);
+    border: 1px solid rgba(126,247,192,0.25);
+    border-radius: 8px;
+    padding: 0.8rem 1.1rem;
+    color: var(--accent3);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+  .answer-box strong { color: var(--accent3); }
+
+  .sub-q { color: var(--accent2); font-weight: 700; margin: 1rem 0 0.4rem; font-size: 0.9rem; }
+
+  /* ─── ROUNDING TABLE ─── */
+  .round-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem; margin: 1rem 0;
+  }
+  .round-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem;
+  }
+  .round-card h4 { color: var(--accent2); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .round-card p { color: var(--text2); font-size: 0.85rem; }
+  .round-card code {
+    font-family: var(--font-mono); font-size: 0.82rem;
+    background: var(--bg2); padding: 0.15rem 0.4rem;
+    border-radius: 4px; color: var(--accent3);
+  }
+
+  /* ─── GEOGEBRA TIPS ─── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .tip-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem;
+    position: relative; overflow: hidden;
+  }
+  .tip-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .tip-card.t1::before { background: var(--accent1); }
+  .tip-card.t2::before { background: var(--accent2); }
+  .tip-card.t3::before { background: var(--accent3); }
+  .tip-card.t4::before { background: var(--accent4); }
+  .tip-card.t5::before { background: linear-gradient(90deg, var(--accent1), var(--accent3)); }
+  .tip-card.t6::before { background: linear-gradient(90deg, var(--accent2), var(--accent4)); }
+  .tip-num {
+    font-family: var(--font-mono); font-size: 0.7rem;
+    color: var(--text2); margin-bottom: 0.5rem;
+  }
+  .tip-card h4 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.6rem; }
+  .tip-card p, .tip-card li { color: var(--text2); font-size: 0.88rem; line-height: 1.6; }
+  .tip-card ul { padding-left: 1.2rem; }
+  .tip-card code {
+    font-family: var(--font-mono); font-size: 0.82rem;
+    background: var(--bg3); color: var(--accent2);
+    padding: 0.1rem 0.4rem; border-radius: 4px;
+  }
+  .kbd {
+    display: inline-block;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    border-radius: 5px; padding: 0.1rem 0.5rem;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--accent1);
+  }
+
+  /* ─── MISC ─── */
+  .info-pill {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(126,184,247,0.1); border: 1px solid rgba(126,184,247,0.2);
+    color: var(--accent1); border-radius: 99px;
+    padding: 0.2rem 0.8rem; font-size: 0.78rem;
+    font-family: var(--font-mono); margin-bottom: 1rem;
+  }
+  .spacer { height: 3rem; }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  .eg-btn {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--accent2); border-radius: 6px;
+    padding: 0.3rem 0.7rem; font-family: var(--font-mono); font-size: 0.75rem;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .eg-btn:hover { background: var(--panel); border-color: var(--accent2); }
+
+  .cell-head {
+    background: var(--panel); padding: 0.45rem 0.5rem;
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--text2); text-align: center; border-radius: 3px;
+  }
+  .cell {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 0.4rem 0.5rem; font-size: 0.8rem;
+    border-radius: 3px; transition: background 0.2s;
+  }
+  .cell.header-cell { background: var(--panel); color: var(--accent1); font-weight:700; font-size:0.75rem; }
+  .cell.formula-cell { color: var(--accent3); font-family: var(--font-mono); font-size: 0.75rem; }
+  .cell.result-cell { color: var(--accent2); font-weight: 700; }
+  .cell.label-cell { color: var(--text2); font-size: 0.78rem; }
+  .cell.row-num { background: var(--panel); color: var(--text2); font-family: var(--font-mono); font-size: 0.72rem; text-align: center; }
+
+  @media (max-width: 600px) {
+    .seg-controls { flex-direction: column; align-items: flex-start; }
+    .formula-legend { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">MTAE02 · Unidad 1 · 2026</div>
+  <h1>Guía Matemática Completa</h1>
+  <p>Quorum · Herederos · Reduflación · Consejos GeoGebra</p>
+</header>
+
+<nav>
+  <a href="#teoria">§1 Teoría</a>
+  <a href="#actividades">§2 Actividades</a>
+  <a href="#geogebra">§3 GeoGebra</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 1: TEORÍA
+══════════════════════════════════════════════ -->
+<section id="teoria">
+<div class="container">
+  <div class="section-label">
+    <div class="section-num s1">§1</div>
+    <h2>Teoría Necesaria</h2>
+  </div>
+
+  <!-- ── PROPORCIONALIDAD ── -->
+  <div class="theory-block">
+    <h3><span class="dot"></span>Proporcionalidad y Reparto</h3>
+    <p>Cuando una cantidad total $T$ se reparte en partes proporcionales, podemos asignar una <strong>variable</strong> a la parte unitaria y construir una ecuación.</p>
+
+    <div class="math-box">
+      $$T = k_1 \cdot x + k_2 \cdot x + \cdots = (k_1 + k_2 + \cdots)\,x$$
+    </div>
+
+    <p>Donde $x$ es el valor de <em>una parte</em> y $k_i$ indica cuántas partes le corresponden a cada heredero/a.</p>
+
+    <p style="margin-top:1rem; color: var(--accent2); font-size:0.9rem; font-weight:700;">🎯 Simulación interactiva — Herencia intestada con cónyuge e hijos</p>
+    <p>Ajusta el total y el número de hijos para visualizar el reparto según la ley chilena (herencia intestada, primer orden sucesorio):</p>
+
+    <div class="segment-demo">
+      <div class="seg-controls">
+        <div>
+          <label>Masa hereditaria ($): </label><br>
+          <input type="number" id="masaInput" value="30894572" min="1000" step="1000">
+        </div>
+        <div>
+          <label>Número de hijos: <span id="hijosVal">1</span></label><br>
+          <input type="range" id="hijosRange" min="1" max="8" value="1">
+        </div>
+      </div>
+
+      <div class="seg-visual" id="segVisual"></div>
+      <div class="seg-equation" id="segEq"></div>
+      <div class="seg-result" id="segResult"></div>
+    </div>
+
+    <p style="margin-top:1rem;">La ecuación general cuando hay <strong>más de un hijo</strong> (cónyuge recibe doble que cada hijo):</p>
+    <div class="math-box">
+      $$T = 2x + \underbrace{x + x + \cdots + x}_{n \text{ hijos}} = (n + 2)\,x$$
+      $$\Rightarrow\quad x = \dfrac{T}{n+2}$$
+    </div>
+    <p>Con un solo hijo: heredan en partes iguales, $x = \dfrac{T}{2}$.</p>
+    <p style="color:var(--text2); font-size:0.85rem; margin-top:0.5rem;">⚠️ Protección legal: si hay muchos hijos, el cónyuge no puede recibir menos del $25\%$ de $T$.</p>
+  </div>
+
+  <!-- ── VARIACIÓN PORCENTUAL ── -->
+  <div class="theory-block">
+    <h3 class="y"><span class="dot"></span>Variación Porcentual</h3>
+
+    <div class="math-box yellow">
+      $$\Delta\% = \dfrac{V_f - V_i}{V_i} \cdot 100\%$$
+    </div>
+
+    <div class="formula-legend">
+      <div class="legend-item">
+        <span class="legend-sym">$\Delta\%$</span>
+        <span class="legend-desc">Variación porcentual. Positiva = aumento, negativa = disminución.</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-sym">$V_f$</span>
+        <span class="legend-desc">Valor final (después del cambio).</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-sym">$V_i$</span>
+        <span class="legend-desc">Valor inicial (antes del cambio).</span>
+      </div>
+    </div>
+
+    <p style="margin-top:0.8rem; color:var(--accent2); font-weight:700; font-size:0.9rem;">Ecuaciones derivadas (despejando $V_f$ y $V_i$):</p>
+
+    <div class="math-box yellow">
+      $$V_f = V_i \cdot \left(1 + \dfrac{\Delta\%}{100}\right)$$
+    </div>
+
+    <div class="math-box yellow">
+      $$V_i = \dfrac{V_f}{1 + \dfrac{\Delta\%}{100}}$$
+    </div>
+
+    <p>Estas tres formas son equivalentes — elige la que tenga la incógnita despejada.</p>
+    <p style="color:var(--text2); font-size:0.85rem; margin-top:0.5rem;">⚠️ Las variaciones porcentuales <strong>no se suman directamente</strong>. Si un producto baja 25% y luego baja 6.67%, la variación total <em>no</em> es −31.67%; hay que calcularla desde el valor inicial al final.</p>
+  </div>
+
+  <!-- ── CONVERSIÓN ── -->
+  <div class="theory-block">
+    <h3 class="g"><span class="dot"></span>Conversión: Fracción ↔ Decimal ↔ Porcentaje</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fracción</th>
+          <th>Decimal</th>
+          <th>Porcentaje</th>
+          <th>Cómo convertir</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>$\dfrac{1}{2}$</td><td>$0{,}5$</td><td>$50\%$</td><td>Dividir numerador ÷ denominador, luego ×100</td></tr>
+        <tr><td>$\dfrac{3}{4}$</td><td>$0{,}75$</td><td>$75\%$</td><td>Ídem</td></tr>
+        <tr><td>$\dfrac{3}{5}$</td><td>$0{,}6$</td><td>$60\%$</td><td>Ídem</td></tr>
+        <tr><td>$\dfrac{1}{3}$</td><td>$0{,}\overline{3}$</td><td>$33{,}\overline{3}\%$</td><td>Fracción periódica</td></tr>
+        <tr><td>$\dfrac{p}{100}$</td><td>$0{,}0p$</td><td>$p\%$</td><td>Dividir entre 100</td></tr>
+      </tbody>
+    </table>
+
+    <div class="math-box green">
+      $$\text{Porcentaje} = \text{Decimal} \times 100\% \qquad\Leftrightarrow\qquad \text{Decimal} = \dfrac{\text{Porcentaje}}{100}$$
+    </div>
+  </div>
+
+  <!-- ── REDONDEO ── -->
+  <div class="theory-block">
+    <h3 class="p"><span class="dot"></span>Aproximación y Redondeo</h3>
+
+    <div class="round-grid">
+      <div class="round-card">
+        <h4>🔢 Redondeo usual (o al más cercano)</h4>
+        <p>Se mira el dígito siguiente a la posición deseada:</p>
+        <ul style="padding-left:1.2rem; color:var(--text2); font-size:0.85rem;">
+          <li>Si es $\geq 5$, se sube en 1 el dígito anterior.</li>
+          <li>Si es $< 5$, se deja igual y se trunca.</li>
+        </ul>
+        <p style="margin-top:0.5rem;">Ej: <code>6.667</code> redondeado a centésimas → <code>6.67</code></p>
+      </div>
+      <div class="round-card">
+        <h4>⬆️ Redondeo por exceso</h4>
+        <p>Siempre se sube al siguiente entero (o cifra) superior, sin importar el dígito siguiente.</p>
+        <p style="margin-top:0.5rem;">Ej: <code>6.001</code> redondeado por exceso a enteros → <code>7</code></p>
+        <p style="color:var(--text2); font-size:0.82rem;">Usado cuando "no alcanza" implica subir (ej: quorum — si se necesitan 92.4 votos, se necesitan 93).</p>
+      </div>
+      <div class="round-card">
+        <h4>✂️ Truncamiento</h4>
+        <p>Se eliminan los dígitos sobrantes sin ajustar nada.</p>
+        <p style="margin-top:0.5rem;">Ej: <code>6.999</code> truncado a centésimas → <code>6.99</code></p>
+        <p style="color:var(--text2); font-size:0.82rem;">Es el redondeo "hacia abajo" para positivos.</p>
+      </div>
+    </div>
+
+    <div class="math-box pink" style="margin-top:1rem;">
+      $$\text{Si } x = \dfrac{3}{5} \cdot 155 = 93{,}0 \quad\Rightarrow\quad \lceil 93{,}0 \rceil = 93 \quad\text{(ya es entero)}$$
+    </div>
+    <p style="color:var(--text2); font-size:0.85rem;">El símbolo $\lceil \cdot \rceil$ denota la función <em>techo</em> (redondeo por exceso al entero siguiente).</p>
+  </div>
+
+  <!-- ── DESPEJAR INCÓGNITA ── -->
+  <div class="theory-block">
+    <h3><span class="dot"></span>Cómo despejar una incógnita paso a paso</h3>
+    <p>Despejar significa <strong>dejar la letra sola</strong> a un lado del signo $=$. La regla de oro es: <em>lo que haces a un lado, lo haces al otro</em>.</p>
+
+    <div style="background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:1.2rem; margin:1rem 0;">
+      <p style="color:var(--accent2); font-weight:700; font-size:0.88rem; margin-bottom:0.8rem;">📌 Reglas básicas de despeje</p>
+      <table>
+        <thead><tr><th>Si la ecuación tiene…</th><th>Para despejar $x$, haz…</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>$x + a = b$</td><td>Resta $a$ en ambos lados</td><td>$x + 5 = 12 \;\Rightarrow\; x = 12 - 5 = 7$</td></tr>
+          <tr><td>$x - a = b$</td><td>Suma $a$ en ambos lados</td><td>$x - 3 = 8 \;\Rightarrow\; x = 8 + 3 = 11$</td></tr>
+          <tr><td>$a \cdot x = b$</td><td>Divide ambos lados por $a$</td><td>$5x = 120 \;\Rightarrow\; x = \dfrac{120}{5} = 24$</td></tr>
+          <tr><td>$\dfrac{x}{a} = b$</td><td>Multiplica ambos lados por $a$</td><td>$\dfrac{x}{4} = 3 \;\Rightarrow\; x = 3 \cdot 4 = 12$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="color:var(--accent1); font-weight:700; margin:1rem 0 0.5rem;">Ejemplo completo — como en los problemas de herencia:</p>
+    <p style="color:var(--text2);">Problema: "La viuda recibe el doble que cada hijo. Hay 3 hijos. La masa es $\$120.000.000$. ¿Cuánto recibe cada hijo?"</p>
+
+    <div class="math-box">
+      $$\underbrace{2x}_{\text{viuda}} + \underbrace{x + x + x}_{3\text{ hijos}} = 120\,000\,000$$
+    </div>
+    <div class="math-box">
+      $$5x = 120\,000\,000 \qquad\xrightarrow{\div 5 \text{ en ambos lados}}\qquad x = \dfrac{120\,000\,000}{5} = 24\,000\,000$$
+    </div>
+
+    <p style="color:var(--accent2); font-weight:700; margin:1rem 0 0.5rem;">Ejemplo con fracción — como en el quorum:</p>
+    <p style="color:var(--text2);">Problema: "Se necesita $\dfrac{3}{5}$ del total de 155 diputados."</p>
+    <div class="math-box">
+      $$\text{Quorum} = \dfrac{3}{5} \cdot 155 = \dfrac{3 \cdot 155}{5} = \dfrac{465}{5} = 93$$
+    </div>
+    <p style="color:var(--text2); font-size:0.85rem;">💡 Tip: "de" en matemáticas significa multiplicar. $\dfrac{3}{5}$ <em>de</em> 155 = $\dfrac{3}{5} \times 155$.</p>
+  </div>
+
+  <!-- ── PREGUNTAS DE PORCENTAJE ── -->
+  <div class="theory-block">
+    <h3 class="y"><span class="dot"></span>Los 3 tipos de pregunta con porcentajes</h3>
+    <p>Casi todas las preguntas de porcentaje son de uno de estos tres tipos. Identifica cuál es y aplica la fórmula directa.</p>
+
+    <div style="display:grid; gap:1rem; margin:1rem 0;">
+
+      <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent3); border-radius:8px; padding:1.2rem;">
+        <p style="color:var(--accent3); font-weight:700; font-size:0.9rem; margin-bottom:0.5rem;">TIPO 1 — ¿Qué porcentaje es <em>a</em> de <em>b</em>?</p>
+        <p style="color:var(--text2); font-size:0.88rem;">Pregunta: "¿Qué % es 30 de 120?"</p>
+        <div class="math-box green">$$\% = \dfrac{a}{b} \cdot 100 = \dfrac{30}{120} \cdot 100 = 25\%$$</div>
+        <p style="color:var(--text2); font-size:0.85rem;">→ En GeoGebra: <code style="background:var(--bg2); color:var(--accent2); padding:0.1rem 0.4rem; border-radius:4px; font-family:var(--font-mono);">30/120*100</code> = 25</p>
+        <p style="color:var(--text2); font-size:0.85rem; margin-top:0.4rem;">Ejemplo del problema: "¿Qué % del total recibe cada hijo?" → $\dfrac{24\,000\,000}{120\,000\,000} \cdot 100 = 20\%$</p>
+      </div>
+
+      <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent2); border-radius:8px; padding:1.2rem;">
+        <p style="color:var(--accent2); font-weight:700; font-size:0.9rem; margin-bottom:0.5rem;">TIPO 2 — ¿Cuál es el <em>x%</em> de <em>N</em>?</p>
+        <p style="color:var(--text2); font-size:0.88rem;">Pregunta: "¿Cuál es el 25% de $\$120.000.000$?"</p>
+        <div class="math-box yellow">$$\text{Resultado} = \dfrac{x}{100} \cdot N = \dfrac{25}{100} \cdot 120\,000\,000 = 0{,}25 \cdot 120\,000\,000 = 30\,000\,000$$</div>
+        <p style="color:var(--text2); font-size:0.85rem;">→ En GeoGebra: <code style="background:var(--bg2); color:var(--accent2); padding:0.1rem 0.4rem; border-radius:4px; font-family:var(--font-mono);">25/100*120000000</code> o bien <code style="background:var(--bg2); color:var(--accent2); padding:0.1rem 0.4rem; border-radius:4px; font-family:var(--font-mono);">0.25*120000000</code></p>
+        <p style="color:var(--text2); font-size:0.85rem; margin-top:0.4rem;">Ejemplo del quorum: "El 60% de 155" → $0{,}6 \cdot 155 = 93$</p>
+      </div>
+
+      <div style="background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--accent4); border-radius:8px; padding:1.2rem;">
+        <p style="color:var(--accent4); font-weight:700; font-size:0.9rem; margin-bottom:0.5rem;">TIPO 3 — Si el <em>x%</em> de algo es <em>a</em>, ¿cuánto es el todo?</p>
+        <p style="color:var(--text2); font-size:0.88rem;">Pregunta: "El 25% de la herencia son $\$30.000.000$. ¿Cuánto es la herencia total?"</p>
+        <div class="math-box pink">$$\dfrac{x}{100} \cdot N = a \quad\Rightarrow\quad N = \dfrac{a \cdot 100}{x} = \dfrac{30\,000\,000 \cdot 100}{25} = 120\,000\,000$$</div>
+        <p style="color:var(--text2); font-size:0.85rem;">→ En GeoGebra: <code style="background:var(--bg2); color:var(--accent2); padding:0.1rem 0.4rem; border-radius:4px; font-family:var(--font-mono);">30000000*100/25</code></p>
+      </div>
+    </div>
+
+    <div style="background:rgba(126,184,247,0.07); border:1px solid rgba(126,184,247,0.2); border-radius:8px; padding:1rem; margin-top:0.5rem;">
+      <p style="color:var(--accent1); font-size:0.85rem; font-weight:700;">🧩 Truco para no confundirse:</p>
+      <p style="color:var(--text2); font-size:0.85rem;">Siempre identifica qué es lo que <em>no conoces</em> (la incógnita). Si no conoces el %, divide. Si no conoces la parte, multiplica. Si no conoces el todo, despeja multiplicando por 100 y dividiendo por el %.</p>
+    </div>
+  </div>
+
+  <!-- ── FACTORES DE CRECIMIENTO / DECRECIMIENTO ── -->
+  <div class="theory-block">
+    <h3 class="g"><span class="dot"></span>Factores de crecimiento y decrecimiento</h3>
+    <p>Cuando ves algo como $1{,}4 \cdot X$ o $0{,}45 \cdot Y$, el número que multiplica se llama <strong>factor</strong>. Ese factor te dice directamente si algo creció o disminuyó.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0;">
+      <div style="background:rgba(126,247,192,0.07); border:1px solid rgba(126,247,192,0.25); border-radius:10px; padding:1.2rem;">
+        <p style="color:var(--accent3); font-weight:700; font-size:0.95rem; margin-bottom:0.6rem;">📈 Factor &gt; 1 → AUMENTO</p>
+        <div class="math-box green" style="margin:0.5rem 0;">$$1{,}4 \cdot X \quad\Leftrightarrow\quad X \text{ aumentó un } 40\%$$</div>
+        <p style="color:var(--text2); font-size:0.83rem;">$\text{Factor} = 1 + \dfrac{\Delta\%}{100}$</p>
+        <p style="color:var(--text2); font-size:0.83rem;">$1{,}4 = 1 + 0{,}4 = 1 + \dfrac{40}{100}$</p>
+      </div>
+      <div style="background:rgba(247,142,184,0.07); border:1px solid rgba(247,142,184,0.25); border-radius:10px; padding:1.2rem;">
+        <p style="color:var(--accent4); font-weight:700; font-size:0.95rem; margin-bottom:0.6rem;">📉 Factor &lt; 1 → DISMINUCIÓN</p>
+        <div class="math-box pink" style="margin:0.5rem 0;">$$0{,}45 \cdot Y \quad\Leftrightarrow\quad Y \text{ disminuyó un } 55\%$$</div>
+        <p style="color:var(--text2); font-size:0.83rem;">$\text{Factor} = 1 - \dfrac{|\Delta\%|}{100}$</p>
+        <p style="color:var(--text2); font-size:0.83rem;">$0{,}45 = 1 - 0{,}55 = 1 - \dfrac{55}{100}$</p>
+      </div>
+    </div>
+
+    <p style="color:var(--accent2); font-weight:700; margin:1rem 0 0.5rem;">🔁 Tabla de factores comunes:</p>
+    <table>
+      <thead><tr><th>Expresión</th><th>¿Qué pasó?</th><th>% de cambio</th><th>En GeoGebra</th></tr></thead>
+      <tbody>
+        <tr><td>$1{,}05 \cdot P$</td><td>$P$ aumentó</td><td>$+5\%$</td><td><code style="font-family:var(--font-mono); color:var(--accent2);">1.05*P</code></td></tr>
+        <tr><td>$1{,}252 \cdot P$</td><td>$P$ aumentó</td><td>$+25{,}2\%$</td><td><code style="font-family:var(--font-mono); color:var(--accent2);">1.252*P</code></td></tr>
+        <tr><td>$0{,}75 \cdot Q$</td><td>$Q$ disminuyó</td><td>$-25\%$</td><td><code style="font-family:var(--font-mono); color:var(--accent2);">0.75*Q</code></td></tr>
+        <tr><td>$0{,}9333 \cdot Q$</td><td>$Q$ disminuyó</td><td>$-6{,}67\%$</td><td><code style="font-family:var(--font-mono); color:var(--accent2);">0.9333*Q</code></td></tr>
+        <tr><td>$1 \cdot Q$</td><td>Sin cambio</td><td>$0\%$</td><td><code style="font-family:var(--font-mono); color:var(--accent2);">Q</code></td></tr>
+      </tbody>
+    </table>
+
+    <p style="color:var(--accent1); font-weight:700; margin:1.2rem 0 0.5rem;">¿Cómo encuentro el factor si me dan el %?</p>
+    <div class="math-box green">
+      $$\text{Si aumenta un } p\%: \quad\text{Factor} = 1 + \dfrac{p}{100} \qquad\qquad \text{Si baja un } p\%: \quad\text{Factor} = 1 - \dfrac{p}{100}$$
+    </div>
+
+    <p style="color:var(--accent1); font-weight:700; margin:1rem 0 0.5rem;">¿Cómo encuentro el % si me dan el factor?</p>
+    <div class="math-box green">
+      $$\%\text{ de cambio} = (\text{Factor} - 1) \cdot 100 \qquad\text{(positivo = aumentó, negativo = bajó)}$$
+    </div>
+
+    <div style="background:rgba(247,201,72,0.07); border:1px solid rgba(247,201,72,0.2); border-radius:8px; padding:1rem; margin-top:0.8rem;">
+      <p style="color:var(--accent2); font-size:0.88rem; font-weight:700;">📦 Ejemplo con la reduflación (Quaker):</p>
+      <p style="color:var(--text2); font-size:0.85rem;">El precio pasó de $\$1850$ a $\$2340$. El factor de cambio es:</p>
+      <div class="math-box yellow" style="margin:0.5rem 0;">$$\text{Factor} = \dfrac{2340}{1850} \approx 1{,}2649 \quad\Rightarrow\quad \text{El precio aumentó un } 26{,}49\%$$</div>
+      <p style="color:var(--text2); font-size:0.85rem;">O sea, $\$2340 = 1{,}2649 \cdot \$1850$. ¡El factor y la variación porcentual son la misma información!</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 2: ACTIVIDADES
+══════════════════════════════════════════════ -->
+<section id="actividades">
+<div class="container">
+  <div class="section-label">
+    <div class="section-num s2">§2</div>
+    <h2>Resolución de Actividades</h2>
+  </div>
+
+  <!-- ════ QUORUM ════ -->
+  <div class="info-pill">📋 ARPA 2 — Quorum</div>
+
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag q">QUORUM</span>
+      <h4>Reforma constitucional — quorum 3/5 en ambas cámaras</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body open">
+      <p style="color:var(--text2); margin-bottom:1.2rem;">Se necesita $\dfrac{3}{5}$ de los parlamentarios en ejercicio en cada cámara. Votan a favor todos los de "Cambio por Chile" y "Chile Grande y Unido". ¿Cuántos más se necesitan?</p>
+
+      <div class="sub-q">① Cámara de Diputados</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Total de diputados en ejercicio:</p>
+          <div class="math-box">$$61 + 42 + 34 + 3 + 14 + 1 = 155 \text{ diputados}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p>Quorum requerido (redondeo por exceso al entero):</p>
+          <div class="math-box">$$\dfrac{3}{5} \cdot 155 = 93 \text{ votos a favor}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <p>Ya garantizados (Cambio por Chile + Chile Grande y Unido):</p>
+          <div class="math-box">$$42 + 34 = 76 \text{ votos seguros}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <p>Votos adicionales necesarios en Diputados:</p>
+          <div class="math-box">$$93 - 76 = 17 \text{ diputados más de otros pactos}$$</div>
+        </div>
+      </div>
+
+      <div class="sub-q">② Senado</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Total de senadores en ejercicio:</p>
+          <div class="math-box">$$20 + 18 + 7 + 3 + 0 + 2 = 50 \text{ senadores}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p>Quorum requerido:</p>
+          <div class="math-box">$$\dfrac{3}{5} \cdot 50 = 30 \text{ votos a favor}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <p>Ya garantizados en Senado:</p>
+          <div class="math-box">$$18 + 7 = 25 \text{ votos seguros}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <p>Votos adicionales necesarios en Senado:</p>
+          <div class="math-box">$$30 - 25 = 5 \text{ senadores más de otros pactos}$$</div>
+        </div>
+      </div>
+
+      <div class="answer-box">
+        <strong>Respuesta:</strong> Se necesitan <strong>17 diputados</strong> y <strong>5 senadores</strong> adicionales de otros pactos, es decir, un total de <strong>22 parlamentarios</strong> más de fuera de los pactos indicados.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ HEREDEROS ════ -->
+  <div class="info-pill" style="background:rgba(126,184,247,0.1); border-color:rgba(126,184,247,0.2); color:var(--accent1);">👨‍👩‍👧 SM2 — Herederos</div>
+
+  <!-- ACT 1 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag h">ACTIVIDAD 1</span>
+      <h4>Ariel y Sebastián — herencia intestada, un solo hijo</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body open">
+      <p style="color:var(--text2); margin-bottom:1.2rem;">Masa hereditaria: $\$30\,894\,572$. Un cónyuge (Ariel) y un hijo (Sebastián). Herencia intestada → reparten en <strong>partes iguales</strong>.</p>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Planteamos la ecuación con $x$ = la parte de cada uno:</p>
+          <div class="math-box">$$x + x = 30\,894\,572 \quad\Rightarrow\quad 2x = 30\,894\,572$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p>Resolvemos:</p>
+          <div class="math-box">$$x = \dfrac{30\,894\,572}{2} = 15\,447\,286$$</div>
+        </div>
+      </div>
+      <div class="answer-box">
+        <strong>Ariel recibe:</strong> $\$15\,447\,286$ &nbsp;|&nbsp; <strong>Sebastián recibe:</strong> $\$15\,447\,286$
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 2 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag h">ACTIVIDAD 2</span>
+      <h4>Herencia de Ariel con Vania — múltiples herederos</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body open">
+      <p style="color:var(--text2); margin-bottom:1rem;">Masa: $\$120\,000\,000$. Ariel fallece. Cónyuge: Vania. Hijos biológicos/adoptivos de Ariel: <strong>Andrea, Ricardo, David</strong> (3 hijos). Samuel y Francisca son hijos de Vania de un matrimonio anterior; Ariel los crió pero <strong>no los adoptó legalmente</strong>, por lo que no son herederos según la ley.</p>
+
+      <div class="sub-q">a) ¿Quiénes son los herederos?</div>
+      <div class="answer-box">Vania (cónyuge sobreviviente), Andrea, Ricardo y David (3 hijos). Samuel y Francisca no tienen calidad de herederos de Ariel al no existir vínculo legal de filiación.</div>
+
+      <div class="sub-q">b–c) ¿En cuántas partes y cuánto recibe cada uno?</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Hay $n = 3$ hijos. El cónyuge recibe el doble de lo que recibe cada hijo. Sea $x$ la parte de cada hijo:</p>
+          <div class="math-box">$$\underbrace{2x}_{\text{Vania}} + \underbrace{x + x + x}_{3 \text{ hijos}} = 120\,000\,000$$</div>
+          <div class="math-box">$$(2 + 3)\,x = 120\,000\,000 \quad\Rightarrow\quad 5x = 120\,000\,000$$</div>
+          <div class="math-box">$$x = \dfrac{120\,000\,000}{5} = 24\,000\,000$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p>Verificamos la protección del 25%:</p>
+          <div class="math-box">$$\text{Vania} = 2x = 48\,000\,000 \quad\Rightarrow\quad \dfrac{48\,000\,000}{120\,000\,000} = 40\% > 25\% \checkmark$$</div>
+        </div>
+      </div>
+
+      <div class="sub-q">d) Porcentajes:</div>
+      <div class="math-box">$$\text{Vania: } \dfrac{48\,000\,000}{120\,000\,000} \cdot 100 = 40\% \qquad \text{Cada hijo: } \dfrac{24\,000\,000}{120\,000\,000} \cdot 100 = 20\%$$</div>
+      <div class="answer-box">
+        <strong>Vania:</strong> $\$48\,000\,000$ (40%) &nbsp;|&nbsp;
+        <strong>Cada hijo (Andrea, Ricardo, David):</strong> $\$24\,000\,000$ (20% c/u)
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 3 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag h">ACTIVIDAD 3</span>
+      <h4>Nuevos herederos: mellizos Fernando y Sandra</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body">
+      <p style="color:var(--text2); margin-bottom:1rem;">Se suman 2 hijos más confirmados por ADN. Ahora son $n = 5$ hijos en total.</p>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="math-box">$$(2 + 5)\,x = 120\,000\,000 \quad\Rightarrow\quad 7x = 120\,000\,000$$</div>
+          <div class="math-box">$$x = \dfrac{120\,000\,000}{7} \approx 17\,142\,857{,}14$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p>Verificamos protección del 25% para Vania:</p>
+          <div class="math-box">$$\text{Vania} = 2x = 2 \cdot \dfrac{120\,000\,000}{7} = \dfrac{240\,000\,000}{7} \approx 34\,285\,714{,}29$$</div>
+          <div class="math-box">$$\dfrac{34\,285\,714{,}29}{120\,000\,000} \approx 28{,}57\% > 25\% \checkmark$$</div>
+        </div>
+      </div>
+
+      <div class="sub-q">b) Porcentajes:</div>
+      <div class="math-box">$$\text{Vania: } \dfrac{2}{7} \cdot 100 \approx 28{,}57\% \qquad \text{Cada hijo: } \dfrac{1}{7} \cdot 100 \approx 14{,}29\%$$</div>
+      <div class="answer-box">
+        <strong>Vania:</strong> $\approx\$34\,285\,714$ (28,57%) &nbsp;|&nbsp;
+        <strong>Cada uno de los 5 hijos:</strong> $\approx\$17\,142\,857$ (14,29% c/u)
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag h">ACTIVIDAD 4</span>
+      <h4>Costo del trámite de posesión efectiva</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body">
+      <p style="color:var(--text2); margin-bottom:1rem;">Masa hereditaria: $\$120\,000\,000$. Hay que determinar el tramo según su equivalencia en UTA.</p>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>La UTA $= 12 \times \text{UTM}$. Según el SII (valor referencial 2025), $1\,\text{UTM} \approx \$68\,924$ y $1\,\text{UTA} \approx \$827\,088$.</p>
+          <div class="math-box">$$\text{Masa en UTA} = \dfrac{120\,000\,000}{827\,088} \approx 145{,}1 \text{ UTA}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p>$145{,}1 \text{ UTA} > 45 \text{ UTA}$ → <strong>Tramo 3</strong>.</p>
+          <div class="math-box">$$\text{Costo} = 2{,}5 \text{ UTM} = 2{,}5 \times 68\,924 \approx \$172\,310$$</div>
+        </div>
+      </div>
+      <div class="answer-box">
+        <strong>Costo del trámite:</strong> Tramo 3 → $2{,}5$ UTM $\approx \$172\,310$ (costo único independiente del número de herederos).
+        <br><small style="color:var(--text2);">Nota: Los valores exactos de UTM/UTA se consultan en el SII. Actualiza el cálculo con el valor vigente al momento del trámite.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 5 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag h">ACTIVIDAD 5</span>
+      <h4>Herencia testada de Ariel — Marco Legal Vigente</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body">
+      <p style="color:var(--text2); margin-bottom:1rem;">Masa: $\$120\,000\,000$. Herederos del grupo familiar (Actividad 3): Vania + 5 hijos (Andrea, Ricardo, David, Fernando, Sandra).</p>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Distribución de la masa según ley:</p>
+          <div class="math-box">
+            $$\underbrace{60\,000\,000}_{\text{Mitad legitimaria (50\%)}} + \underbrace{30\,000\,000}_{\text{Cuarta de mejoras (25\%)}} + \underbrace{30\,000\,000}_{\text{Cuarta de libre disposición (25\%)}}$$
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p><strong>Mitad legitimaria ($\$60\,000\,000$):</strong> se reparte como intestada entre los 6 herederos (Vania + 5 hijos). Con $n=5$ hijos: $7x = 60\,000\,000$</p>
+          <div class="math-box">$$x = \dfrac{60\,000\,000}{7} \approx 8\,571\,428{,}57$$</div>
+          <div class="math-box">$$\text{Vania: } 2x \approx \$17\,142\,857 \qquad \text{Cada hijo: } x \approx \$8\,571\,429$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <p><strong>Cuarta de mejoras ($\$30\,000\,000$):</strong> Ariel puede repartirlo como desee entre sus herederos. Ejemplo (puede variar según voluntad): se reparte en partes iguales entre los 5 hijos.</p>
+          <div class="math-box">$$\dfrac{30\,000\,000}{5} = \$6\,000\,000 \text{ por hijo}$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <p><strong>Cuarta de libre disposición ($\$30\,000\,000$):</strong> puede ir a cualquier persona (incluso fuera de la familia). Ejemplo: Ariel lo deja a Vania.</p>
+        </div>
+      </div>
+
+      <div class="answer-box">
+        <strong>Propuesta de repartición testada:</strong><br>
+        Vania: $\$17\,142\,857 + \$30\,000\,000 = \$47\,142\,857$<br>
+        Cada hijo (×5): $\$8\,571\,429 + \$6\,000\,000 = \$14\,571\,429$<br>
+        <small style="color:var(--text2);">El testador tiene libertad dentro de los tramos de mejoras y libre disposición. Esta es solo una distribución posible.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ REDUFLACIÓN ════ -->
+  <div class="info-pill" style="background:rgba(126,247,192,0.1); border-color:rgba(126,247,192,0.2); color:var(--accent3);">📦 SM3 — Reduflación</div>
+
+  <!-- ACT 1 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag r">ACTIVIDAD 1</span>
+      <h4>Variación porcentual del contenido Quaker (750 g → 700 g)</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body open">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Identificamos valores: $V_i = 750\,\text{g}$, $V_f = 700\,\text{g}$.</p>
+          <div class="math-box green">$$\Delta\% = \dfrac{V_f - V_i}{V_i} \cdot 100\% = \dfrac{700 - 750}{750} \cdot 100\% = \dfrac{-50}{750} \cdot 100\%$$</div>
+          <div class="math-box green">$$\Delta\% = -0{,}0\overline{6} \cdot 100\% \approx -6{,}67\%$$</div>
+        </div>
+      </div>
+      <div class="answer-box">
+        <strong>Variación porcentual:</strong> $\approx -6{,}67\%$ (el contenido disminuyó un 6,67%).
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 2 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag r">ACTIVIDAD 2</span>
+      <h4>Tabla de variaciones: contenido y precio Quaker</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p>Calculamos cada variación sistemáticamente:</p>
+          <div class="math-box green">
+            \begin{array}{lccc}
+            \textbf{Periodo} & \textbf{Cont.} \Delta\% & \textbf{Precio} \Delta\% \\
+            \hline
+            \text{Oct 2021} \to \text{Ene 2022} & \dfrac{750-1000}{1000}\cdot100 = -25{,}00\% & \dfrac{2340-1850}{1850}\cdot100 \approx 26{,}49\% \\[1.2em]
+            \text{Ene 2022} \to \text{Feb 2022} & \dfrac{700-750}{750}\cdot100 \approx -6{,}67\% & \dfrac{2500-2340}{2340}\cdot100 \approx 6{,}84\% \\[1.2em]
+            \text{Oct 2021} \to \text{Feb 2022} & \dfrac{700-1000}{1000}\cdot100 = -30{,}00\% & \dfrac{2500-1850}{1850}\cdot100 \approx 35{,}14\%
+            \end{array}
+          </div>
+        </div>
+      </div>
+      <div class="sub-q">b) Conclusión sobre el tercer periodo:</div>
+      <div class="answer-box">
+        Las variaciones del tercer periodo ($-30\%$ y $+35{,}14\%$) <strong>no son la suma</strong> de las variaciones de los periodos parciales ($-25\% + (-6{,}67\%) = -31{,}67\%$ ≠ $-30\%$). Esto ocurre porque cada variación porcentual tiene una base distinta (el valor del periodo anterior), por lo que las variaciones porcentuales no son aditivas.
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 3 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag r">ACTIVIDAD 3</span>
+      <h4>Producto: aumento de contenido y precio</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body">
+      <div class="sub-q">a) Variación porcentual del contenido (enero → febrero):</div>
+      <div class="math-box green">$$\Delta\%_{\text{cont}} = \dfrac{1900 - 1800}{1800} \cdot 100\% = \dfrac{100}{1800} \cdot 100\% \approx 5{,}56\%$$</div>
+
+      <div class="sub-q">b) Variación porcentual del precio (febrero → marzo):</div>
+      <div class="math-box green">$$\Delta\%_{\text{precio}} = \dfrac{1080 - 1000}{1000} \cdot 100\% = \dfrac{80}{1000} \cdot 100\% = 8{,}00\%$$</div>
+
+      <div class="sub-q">c) ¿Cuál variación fue mayor?</div>
+      <div class="answer-box">
+        La variación del precio (8%) fue mayor que la del contenido (5,56%). Aunque en términos absolutos ambos cambios parecen similares (+100 g vs +$80), no es correcto compararlos directamente porque tienen bases distintas: 100 g de 1800 g representa menos que $80 de $1000. La variación porcentual normaliza las diferencias respecto a su base, permitiendo comparaciones justas.
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4 -->
+  <div class="act-block">
+    <div class="act-header" onclick="toggle(this)">
+      <span class="act-tag r">ACTIVIDAD 4</span>
+      <h4>Tabla de alzas CIPER — completar e identificar mayor alza</h4>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="act-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p><strong>Agua Benedictino:</strong> $V_i = \$750$, variación = $\$70$ → $V_f = 750 + 70 = \$820$</p>
+          <div class="math-box green">$$\Delta\% = \dfrac{70}{750} \cdot 100 \approx 9{,}33\%$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p><strong>Coca Cola:</strong> $V_i = V_f = \$1990$ → variación = $\$0$</p>
+          <div class="math-box green">$$\Delta\% = 0{,}00\%$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <p><strong>Leche condensada Nestlé:</strong> $V_i = \$1190$, $\Delta\% = 25{,}2\%$</p>
+          <div class="math-box green">$$V_f = 1190 \cdot \left(1 + \dfrac{25{,}2}{100}\right) = 1190 \cdot 1{,}252 = \$1489{,}88 \approx \$1490$$</div>
+          <div class="math-box green">$$\text{Variación} = 1490 - 1190 = \$300$$</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <p><strong>Azúcar Iansa:</strong> $V_f = \$990$, $\Delta\% = 11{,}2\%$</p>
+          <div class="math-box green">$$V_i = \dfrac{990}{1 + \dfrac{11{,}2}{100}} = \dfrac{990}{1{,}112} \approx \$890{,}11 \approx \$890$$</div>
+          <div class="math-box green">$$\text{Variación} = 990 - 890 = \$100$$</div>
+        </div>
+      </div>
+
+      <table style="margin-top:1rem;">
+        <thead>
+          <tr><th>Producto</th><th>Precio dic 2021</th><th>Precio abr 2022</th><th>Variación $</th><th>Variación %</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Agua Benedictino 2 l</td><td>$750</td><td>$820</td><td>+$70</td><td>+9,33%</td></tr>
+          <tr><td>Coca Cola 2,5 l</td><td>$1990</td><td>$1990</td><td>$0</td><td>0,00%</td></tr>
+          <tr><td>Leche condensada Nestlé</td><td>$1190</td><td>≈$1490</td><td>≈+$300</td><td>+25,2%</td></tr>
+          <tr><td>Azúcar Iansa 1 kg</td><td>≈$890</td><td>$990</td><td>≈+$100</td><td>+11,2%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="answer-box">
+        <strong>Mayor alza porcentual:</strong> La Leche condensada Nestlé con un 25,2% de aumento.
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECCIÓN 3: GEOGEBRA TIPS
+══════════════════════════════════════════════ -->
+<section id="geogebra">
+<div class="container">
+  <div class="section-label">
+    <div class="section-num s3">§3</div>
+    <h2>Tips para GeoGebra</h2>
+  </div>
+
+  <div class="tips-grid">
+
+    <div class="tip-card t1">
+      <div class="tip-num">TIP 01</div>
+      <h4>🖥️ Dividir la pantalla: GeoGebra + PDF</h4>
+      <p>Abre GeoGebra en una ventana y el PDF en otra. Luego:</p>
+      <ul>
+        <li>En Windows: arrastra cada ventana a un lado de la pantalla (snap de Windows, tecla <span class="kbd">⊞ Win</span> + flecha izquierda/derecha).</li>
+        <li>En Mac: Mission Control → "Split View".</li>
+        <li>En Chrome: extensión <em>Tab Resize</em> para dividir pestañas.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card t2">
+      <div class="tip-num">TIP 02</div>
+      <h4>📊 Hoja de Cálculo de GeoGebra</h4>
+      <p>En el menú <strong>Vista → Hoja de Cálculo</strong> (o <span class="kbd">Ctrl+Shift+S</span>) puedes:</p>
+      <ul>
+        <li>Ingresar datos en celdas como Excel.</li>
+        <li>Usar fórmulas directamente: <code>=A1*B1</code>, <code>=suma(A1:A5)</code>.</li>
+        <li>Calcular variaciones porcentuales con <code>=(B1-A1)/A1*100</code>.</li>
+        <li>Las celdas se conectan con los objetos del plano algebraico automáticamente.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card t3">
+      <div class="tip-num">TIP 03</div>
+      <h4>🔢 Calculadora CAS de GeoGebra</h4>
+      <p>En <strong>Vista → CAS</strong> puedes resolver ecuaciones algebraicamente:</p>
+      <ul>
+        <li>Escribe <code>Resuelve(5x = 120000000, x)</code> y presiona <span class="kbd">Enter</span>.</li>
+        <li>Puedes simplificar fracciones: <code>120000000/7</code> te da el decimal exacto.</li>
+        <li>Para porcentajes: <code>(700-750)/750*100</code> directamente en la barra de entrada.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card t4">
+      <div class="tip-num">TIP 04</div>
+      <h4>⌨️ El signo <code>=</code> y la barra de entrada</h4>
+      <p>En la <strong>Barra de Entrada</strong> (abajo o en panel izquierdo):</p>
+      <ul>
+        <li>Usa <code>=</code> para definir variables: <code>T = 120000000</code>.</li>
+        <li>Luego puedes reutilizarlas: <code>T/5</code> te da el resultado automáticamente.</li>
+        <li>Para crear ecuaciones: <code>5x = T</code> y luego <code>Resuelve(5x = T, x)</code>.</li>
+        <li>Las variables definidas aparecen en el panel de Álgebra a la izquierda.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card t5">
+      <div class="tip-num">TIP 05</div>
+      <h4>📐 Operadores y funciones útiles</h4>
+      <ul>
+        <li><code>*</code> para multiplicar, <code>/</code> para dividir, <code>^</code> para potencias.</li>
+        <li><code>redondea(x, n)</code> — redondea a $n$ decimales.</li>
+        <li><code>techo(x)</code> — redondea por exceso al entero. Útil para quorum.</li>
+        <li><code>piso(x)</code> — truncamiento hacia abajo.</li>
+        <li><code>%</code> como símbolo: <code>750 * 0.25</code> = 25% de 750.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card t6">
+      <div class="tip-num">TIP 06</div>
+      <h4>💡 Flujo de trabajo recomendado</h4>
+      <ol style="padding-left:1.2rem; color:var(--text2); font-size:0.88rem; line-height:1.8;">
+        <li>Lee el problema con el PDF al lado.</li>
+        <li>Define las variables conocidas en la Barra de Entrada.</li>
+        <li>Construye la ecuación y usa <code>Resuelve()</code> en CAS.</li>
+        <li>Verifica en la Hoja de Cálculo si hay tablas.</li>
+        <li>Copia los resultados al cuaderno con la notación correcta.</li>
+      </ol>
+    </div>
+
+    <div class="tip-card t1" style="grid-column: 1 / -1;">
+      <div class="tip-num">TIP 07 — EXTRA</div>
+      <h4>🎯 Comandos clave que necesitarás en estas guías</h4>
+      <table>
+        <thead>
+          <tr><th>Tarea</th><th>Comando GeoGebra</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Calcular quorum: $\lceil \frac{3}{5} \cdot 155 \rceil$</td><td><code>techo(3/5 * 155)</code></td></tr>
+          <tr><td>Variación porcentual</td><td><code>(700 - 750) / 750 * 100</code></td></tr>
+          <tr><td>Despejar $x$ en $5x = 120000000$</td><td><code>Resuelve(5x = 120000000, x)</code> en CAS</td></tr>
+          <tr><td>Calcular $V_f$ conociendo $\Delta\%$</td><td><code>1190 * (1 + 25.2/100)</code></td></tr>
+          <tr><td>Calcular $V_i$ conociendo $V_f$ y $\Delta\%$</td><td><code>990 / (1 + 11.2/100)</code></td></tr>
+          <tr><td>Redondear a 2 decimales</td><td><code>redondea(-6.666..., 2)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ════ TIP BARRA DE ENTRADA ════ -->
+  <div style="margin-top:2rem;">
+    <div class="section-label" style="margin-bottom:1.2rem;">
+      <div class="section-num s3" style="font-size:0.75rem;">TIP</div>
+      <h2 style="font-size:1.4rem;">Barra de entrada — pruébala aquí</h2>
+    </div>
+    <p style="color:var(--text2); margin-bottom:0.6rem; font-size:0.92rem;">La barra de entrada de GeoGebra <strong style="color:var(--accent4)">siempre requiere un nombre seguido de <code style="font-family:var(--font-mono); background:var(--bg3); padding:0.1rem 0.4rem; border-radius:4px;">=</code></strong> antes de la expresión. Sin el <code style="font-family:var(--font-mono); background:var(--bg3); padding:0.1rem 0.4rem; border-radius:4px;">=</code> GeoGebra no calcula nada. Puedes usar cualquier letra, nombre o <code style="font-family:var(--font-mono); background:var(--bg3); padding:0.1rem 0.4rem; border-radius:4px;">f(x)</code>.</p>
+
+    <!-- Syntax guide -->
+    <div style="background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:1rem 1.2rem; margin-bottom:1.2rem; display:flex; flex-wrap:wrap; gap:0.8rem 2rem;">
+      <div>
+        <p style="color:var(--accent4); font-size:0.75rem; font-weight:700; margin-bottom:0.3rem; font-family:var(--font-mono);">✗ SIN = → GeoGebra no hace nada</p>
+        <code style="font-family:var(--font-mono); color:var(--text2); font-size:0.85rem; text-decoration:line-through;">(700-750)/750*100</code>
+      </div>
+      <div>
+        <p style="color:var(--accent3); font-size:0.75rem; font-weight:700; margin-bottom:0.3rem; font-family:var(--font-mono);">✓ CON = → calcula y guarda el resultado</p>
+        <code style="font-family:var(--font-mono); color:var(--accent2); font-size:0.85rem;">a = (700-750)/750*100</code>
+        &nbsp;|&nbsp;
+        <code style="font-family:var(--font-mono); color:var(--accent2); font-size:0.85rem;">resultado = 3/5*155</code>
+        &nbsp;|&nbsp;
+        <code style="font-family:var(--font-mono); color:var(--accent2); font-size:0.85rem;">f(x) = x^2</code>
+      </div>
+    </div>
+
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem;">
+      <p style="color:var(--accent1); font-size:0.8rem; font-family:var(--font-mono); letter-spacing:0.05em; margin-bottom:0.5rem; text-transform:uppercase;">▸ Barra de entrada — simulador</p>
+      <p style="color:var(--text2); font-size:0.78rem; margin-bottom:0.8rem;">Escribe <strong style="color:var(--accent2)">nombre = expresión</strong> y presiona <span class="kbd">Enter</span>. Ejemplo: <code style="font-family:var(--font-mono); color:var(--accent2); background:var(--bg3); padding:0.1rem 0.4rem; border-radius:4px;">a = (700-750)/750*100</code></p>
+
+      <div style="display:flex; gap:0.6rem; align-items:stretch; margin-bottom:0.8rem;">
+        <!-- fake ggb toolbar icon -->
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.8rem; display:flex; align-items:center; gap:0.4rem; flex-shrink:0;">
+          <span style="font-size:1rem;">📐</span>
+        </div>
+        <div id="geoBarWrap" style="flex:1; background:var(--bg); border:2px solid var(--accent1); border-radius:8px; padding:0.55rem 1rem; display:flex; align-items:center; gap:0.4rem; transition: border-color 0.2s;">
+          <input id="geoInput" type="text"
+            placeholder="Escribe: a = (700-750)/750*100"
+            style="flex:1; background:transparent; border:none; outline:none; color:var(--text); font-family:var(--font-mono); font-size:0.88rem;"
+            onkeydown="if(event.key==='Enter') calcGeo()"
+            oninput="liveValidate()">
+          <span id="geoValidIcon" style="font-size:0.85rem; flex-shrink:0; opacity:0;"></span>
+        </div>
+        <button onclick="calcGeo()"
+          style="background:var(--accent1); color:#0f1117; border:none; border-radius:8px; padding:0.6rem 1.3rem; font-weight:800; font-family:var(--font-body); cursor:pointer; font-size:0.88rem; flex-shrink:0;">
+          Enter ↵
+        </button>
+      </div>
+
+      <!-- Result panel -->
+      <div id="geoResult" style="min-height:2.5rem; padding:0.8rem 1rem; background:var(--bg3); border:1px solid var(--border); border-radius:8px; font-family:var(--font-mono); font-size:0.92rem; color:var(--text2); transition: all 0.2s;">
+        Esperando entrada con formato <strong style="color:var(--accent2)">nombre = expresión</strong> …
+      </div>
+      <div id="geoExplain" style="margin-top:0.5rem; font-size:0.82rem; color:var(--text2); min-height:1.2rem; line-height:1.5;"></div>
+
+      <!-- Memory panel -->
+      <div id="geoMemory" style="margin-top:0.8rem; display:none;">
+        <p style="color:var(--accent1); font-size:0.75rem; font-family:var(--font-mono); margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.05em;">▸ Variables guardadas (panel de álgebra)</p>
+        <div id="geoMemoryList" style="display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+      </div>
+
+      <div style="margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <p style="width:100%; color:var(--text2); font-size:0.78rem; margin-bottom:0.2rem;">Ejemplos con formato correcto (haz clic para cargar):</p>
+        <button class="eg-btn" onclick="loadEg('a = (700-750)/750*100',    'Variación % del Quaker: de 750g a 700g → guarda el resultado en la variable «a»')">a = Var% Quaker</button>
+        <button class="eg-btn" onclick="loadEg('q = 3/5*155',               'Quorum exacto 3/5 de 155 diputados → guardado en «q»')">q = Quorum</button>
+        <button class="eg-btn" onclick="loadEg('qr = techo(3/5*155)',       'techo() redondea por exceso → si no es entero, sube al siguiente')">qr = techo(...)</button>
+        <button class="eg-btn" onclick="loadEg('x = 120000000/5',           'Una parte de la herencia: divide la masa entre 5 partes')">x = Herencia ÷5</button>
+        <button class="eg-btn" onclick="loadEg('p = 24000000/120000000*100','¿Qué % es 24M de 120M? → tipo 1 de porcentaje')">p = % heredero</button>
+        <button class="eg-btn" onclick="loadEg('Vf = 1190*(1+25.2/100)',    'Precio final Nestlé: V_i × factor de crecimiento')">Vf = Nestlé</button>
+        <button class="eg-btn" onclick="loadEg('Vi = 990/(1+11.2/100)',     'Precio inicial Iansa: despejamos V_i')">Vi = Iansa</button>
+        <button class="eg-btn" onclick="loadEg('f = (2340/1850-1)*100',     'Factor de cambio → porcentaje de variación')">f = Factor→%</button>
+      </div>
+    </div>
+
+    <!-- ════ HOJA DE CÁLCULO SIMULADA ════ -->
+    <div class="section-label" style="margin-bottom:1.2rem;">
+      <div class="section-num s3" style="font-size:0.75rem;">TIP</div>
+      <h2 style="font-size:1.4rem;">Hoja de Cálculo — cómo organizar tus datos</h2>
+    </div>
+    <p style="color:var(--text2); margin-bottom:1rem; font-size:0.92rem;">En GeoGebra, la Hoja de Cálculo funciona igual que esta. Las celdas se nombran con <strong>letra (columna) + número (fila)</strong>. Puedes escribir fórmulas que referencian otras celdas.</p>
+
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem; overflow-x:auto;">
+      <p style="color:var(--accent1); font-size:0.8rem; font-family:var(--font-mono); letter-spacing:0.05em; margin-bottom:1rem; text-transform:uppercase;">▸ Hoja de Cálculo — Actividad 2 Reduflación (Quaker)</p>
+
+      <!-- Spreadsheet header -->
+      <div style="display:grid; grid-template-columns:36px repeat(4,1fr); gap:2px; min-width:520px;">
+        <div style="background:var(--panel); border-radius:4px 0 0 0; padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--text2);"></div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">A</div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">B</div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">C</div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">D</div>
+      </div>
+
+      <!-- rows -->
+      <div id="spreadsheet" style="display:grid; grid-template-columns:36px repeat(4,1fr); gap:2px; min-width:520px; margin-top:2px;"></div>
+
+      <div style="margin-top:1rem; padding:0.8rem; background:var(--bg3); border:1px solid var(--border); border-radius:8px;">
+        <p style="color:var(--accent2); font-size:0.8rem; font-weight:700; margin-bottom:0.4rem;">📌 Cómo se construyó esta hoja:</p>
+        <ul style="color:var(--text2); font-size:0.82rem; padding-left:1.2rem; line-height:2;">
+          <li>Fila 1: encabezados de columna (escritos como texto)</li>
+          <li>Filas 2–4: datos ingresados manualmente (periodo, contenido, precio)</li>
+          <li>Columna D: fórmula de variación porcentual referenciando las celdas</li>
+          <li>Ejemplo celda D3: <code style="background:var(--bg2); color:var(--accent3); font-family:var(--font-mono); padding:0.1rem 0.4rem; border-radius:4px;">=(B3-B2)/B2*100</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem; overflow-x:auto;">
+      <p style="color:var(--accent1); font-size:0.8rem; font-family:var(--font-mono); letter-spacing:0.05em; margin-bottom:1rem; text-transform:uppercase;">▸ Hoja de Cálculo — Actividad 2 Herederos (reparto)</p>
+
+      <div style="display:grid; grid-template-columns:36px repeat(4,1fr); gap:2px; min-width:520px;">
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--text2);"></div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">A</div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">B</div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">C</div>
+        <div style="background:var(--panel); padding:0.4rem; text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent1); font-weight:700;">D</div>
+      </div>
+      <div id="spreadsheet2" style="display:grid; grid-template-columns:36px repeat(4,1fr); gap:2px; min-width:520px; margin-top:2px;"></div>
+
+      <div style="margin-top:1rem; padding:0.8rem; background:var(--bg3); border:1px solid var(--border); border-radius:8px;">
+        <p style="color:var(--accent2); font-size:0.8rem; font-weight:700; margin-bottom:0.4rem;">📌 Notas de esta hoja:</p>
+        <ul style="color:var(--text2); font-size:0.82rem; padding-left:1.2rem; line-height:2;">
+          <li>La masa hereditaria se ingresa en <strong>B2</strong> — si la cambias, todo se actualiza solo</li>
+          <li>B5: partes totales = $n_{\text{hijos}} + 2$ (aquí $3+2=5$). Fórmula: <code style="background:var(--bg2); color:var(--accent3); font-family:var(--font-mono); padding:0.1rem 0.4rem; border-radius:4px;">=B4+2</code></li>
+          <li>B6: valor de una parte. Fórmula: <code style="background:var(--bg2); color:var(--accent3); font-family:var(--font-mono); padding:0.1rem 0.4rem; border-radius:4px;">=B2/B5</code></li>
+          <li>D3 (% Vania): <code style="background:var(--bg2); color:var(--accent3); font-family:var(--font-mono); padding:0.1rem 0.4rem; border-radius:4px;">=C3/B2*100</code></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="spacer"></div>
+</div>
+</section>
+
+<script>
+// ── GeoGebra bar simulator ──
+const geoMemoryStore = {};   // stores defined variables
+
+const geoExamples = {
+  'a = (700-750)/750*100':    'Variación % del Quaker: de 750g a 700g → resultado negativo = disminución',
+  'q = 3/5*155':              'Quorum exacto: 3/5 de 155 diputados',
+  'qr = techo(3/5*155)':      'techo() redondea por exceso → útil cuando no se puede fraccionar votos',
+  'x = 120000000/5':          'Una parte de la herencia dividida en 5 (Vania 2x + 3 hijos x)',
+  'p = 24000000/120000000*100':'¿Qué % es 24.000.000 de 120.000.000? → tipo 1 de porcentaje',
+  'Vf = 1190*(1+25.2/100)':   'Precio final Nestlé: V_i × (1 + Δ%/100) = factor de crecimiento',
+  'Vi = 990/(1+11.2/100)':    'Precio inicial Iansa: despejamos V_i de la fórmula de variación porcentual',
+  'f = (2340/1850-1)*100':    'Factor V_f/V_i − 1, multiplicado por 100 da el % de variación'
+};
+
+function loadEg(expr, label) {
+  const inp = document.getElementById('geoInput');
+  inp.value = expr;
+  document.getElementById('geoExplain').textContent = '💡 ' + label;
+  liveValidate();
+  calcGeo();
+}
+
+function liveValidate() {
+  const raw = document.getElementById('geoInput').value.trim();
+  const wrap = document.getElementById('geoBarWrap');
+  const icon = document.getElementById('geoValidIcon');
+  if (!raw) {
+    wrap.style.borderColor = 'var(--accent1)';
+    icon.style.opacity = '0';
+    return;
+  }
+  const hasEq = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(\([^)]*\))?\s*=(?!=)/.test(raw);
+  if (hasEq) {
+    wrap.style.borderColor = 'var(--accent3)';
+    icon.textContent = '✓'; icon.style.color = 'var(--accent3)'; icon.style.opacity = '1';
+  } else {
+    wrap.style.borderColor = 'var(--accent4)';
+    icon.textContent = '✗'; icon.style.color = 'var(--accent4)'; icon.style.opacity = '1';
+  }
+}
+
+function calcGeo() {
+  const raw = document.getElementById('geoInput').value.trim();
+  const resultEl  = document.getElementById('geoResult');
+  const explainEl = document.getElementById('geoExplain');
+
+  // ── 1. Empty input ──
+  if (!raw) {
+    resultEl.innerHTML = '<span style="color:var(--accent4)">⚠ Escribe algo primero.</span>';
+    explainEl.innerHTML = '';
+    return;
+  }
+
+  // ── 2. No = detected → block and explain ──
+  const eqMatch = raw.match(/^([a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?)\s*=(?!=)\s*(.+)$/s);
+  if (!eqMatch) {
+    resultEl.innerHTML =
+      `<span style="color:var(--accent4)">⚠ Falta el signo <strong>=</strong> — GeoGebra no puede ejecutar esto.</span><br>` +
+      `<span style="color:var(--text2); font-size:0.82rem;">Escribe un nombre, luego <code style="color:var(--accent2);">=</code>, luego la expresión.<br>` +
+      `Ejemplo correcto: <code style="color:var(--accent2);">a = ${raw}</code></span>`;
+    explainEl.innerHTML =
+      `<span style="color:var(--accent4)">💡 Recuerda: en GeoGebra debes asignar un nombre. Sin <code style="color:var(--accent2);">=</code> no pasa nada.</span>`;
+    document.getElementById('geoBarWrap').style.borderColor = 'var(--accent4)';
+    return;
+  }
+
+  const varName = eqMatch[1].trim();
+  let exprRaw   = eqMatch[2].trim();
+
+  // ── 3. Substitute known variables from memory ──
+  Object.keys(geoMemoryStore).forEach(k => {
+    const re = new RegExp('\\b' + k + '\\b', 'g');
+    exprRaw = exprRaw.replace(re, '(' + geoMemoryStore[k] + ')');
+  });
+
+  // ── 4. Translate GeoGebra functions to JS ──
+  let expr = exprRaw
+    .replace(/techo\(([^)]+)\)/g,              'Math.ceil($1)')
+    .replace(/piso\(([^)]+)\)/g,               'Math.floor($1)')
+    .replace(/redondea\(([^,]+),\s*(\d+)\)/g,  '(Math.round(($1)*Math.pow(10,$2))/Math.pow(10,$2))')
+    .replace(/\^/g, '**');
+
+  // ── 5. Evaluate ──
+  try {
+    const result = Function('"use strict"; return (' + expr + ')')();
+
+    if (typeof result !== 'number' || isNaN(result)) {
+      resultEl.innerHTML = `<span style="color:var(--accent4)">⚠ La expresión no devuelve un número válido.</span>`;
+      return;
+    }
+
+    // Store in memory
+    geoMemoryStore[varName] = result;
+    updateMemoryPanel();
+
+    // Format number
+    const fmt = Number.isInteger(result)
+      ? result.toLocaleString('es-CL')
+      : parseFloat(result.toFixed(6)).toLocaleString('es-CL', {maximumFractionDigits:4});
+
+    resultEl.innerHTML =
+      `<span style="color:var(--text2)">${varName}</span>` +
+      `<span style="color:var(--text2)"> = </span>` +
+      `<strong style="color:var(--accent3); font-size:1.05rem">${fmt}</strong>` +
+      `<span style="color:var(--text2); font-size:0.8rem; margin-left:0.8rem;">← guardado en el panel de álgebra como <code style="color:var(--accent2);">${varName}</code></span>`;
+
+    // Auto-explain
+    let explain = geoExamples[raw] || '';
+    if (!explain) {
+      if (result < 0 && exprRaw.includes('-') && exprRaw.includes('/') && exprRaw.includes('100'))
+        explain = `El resultado es negativo (${fmt}%) → hubo una disminución.`;
+      else if (result > 0 && exprRaw.includes('/') && exprRaw.includes('100'))
+        explain = `El resultado es positivo (${fmt}%) → hubo un aumento.`;
+    }
+    if (explain) explainEl.textContent = '💡 ' + explain;
+
+    document.getElementById('geoBarWrap').style.borderColor = 'var(--accent3)';
+
+  } catch(e) {
+    resultEl.innerHTML =
+      `<span style="color:var(--accent4)">⚠ Error en la expresión: revisa paréntesis, operadores (* / ^) y nombres de funciones.</span>`;
+  }
+}
+
+function updateMemoryPanel() {
+  const keys = Object.keys(geoMemoryStore);
+  const panel = document.getElementById('geoMemory');
+  const list  = document.getElementById('geoMemoryList');
+  if (!keys.length) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+  list.innerHTML = keys.map(k => {
+    const v = parseFloat(geoMemoryStore[k].toFixed(4)).toLocaleString('es-CL', {maximumFractionDigits:4});
+    return `<span style="background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:0.2rem 0.6rem; font-family:var(--font-mono); font-size:0.78rem;"><span style="color:var(--accent2)">${k}</span><span style="color:var(--text2)"> = </span><span style="color:var(--accent3)">${v}</span></span>`;
+  }).join('');
+}
+
+// ── Spreadsheet 1: Reduflación ──
+function buildSpreadsheet1() {
+  const rows = [
+    // [rowNum, A, B, C, D] — type: h=header, d=data, f=formula, r=result, l=label
+    [1, {t:'h',v:'Periodo'}, {t:'h',v:'Contenido (g)'}, {t:'h',v:'Precio ($)'}, {t:'h',v:'Var% Contenido'}],
+    [2, {t:'l',v:'Oct 2021'}, {t:'d',v:'1000'}, {t:'d',v:'1850'}, {t:'l',v:'— (base)'}],
+    [3, {t:'l',v:'Ene 2022'}, {t:'d',v:'750'},  {t:'d',v:'2340'}, {t:'f',v:'=(B3-B2)/B2*100', r:'-25,00%'}],
+    [4, {t:'l',v:'Feb 2022'}, {t:'d',v:'700'},  {t:'d',v:'2500'}, {t:'f',v:'=(B4-B3)/B3*100', r:'≈-6,67%'}],
+    [5, {t:'l',v:'Oct→Feb'},  {t:'l',v:''},      {t:'l',v:''},     {t:'f',v:'=(B4-B2)/B2*100', r:'-30,00%'}],
+    [6, {t:'h',v:'Var% Precio→'}, {t:'l',v:''},{t:'l',v:''}, {t:'f',v:'=(C3-C2)/C2*100', r:'≈+26,49%'}],
+  ];
+  renderSS('spreadsheet', rows);
+}
+
+function buildSpreadsheet2() {
+  const rows = [
+    [1, {t:'h',v:'Datos'}, {t:'h',v:'Valor'}, {t:'h',v:'Heredero'}, {t:'h',v:'% del total'}],
+    [2, {t:'l',v:'Masa total ($)'}, {t:'d',v:'120.000.000'}, {t:'l',v:''}, {t:'l',v:''}],
+    [3, {t:'l',v:'N° hijos'}, {t:'d',v:'3'}, {t:'l',v:'Vania'}, {t:'f',v:'=C3/B2*100', r:'40,00%'}],
+    [4, {t:'l',v:'Partes totales'}, {t:'f',v:'=B4+2', r:'5'}, {t:'l',v:'Andrea'}, {t:'f',v:'=C4/B2*100', r:'20,00%'}],
+    [5, {t:'l',v:'Valor 1 parte ($)'}, {t:'f',v:'=B2/B5', r:'24.000.000'}, {t:'l',v:'Ricardo'}, {t:'f',v:'=C5/B2*100', r:'20,00%'}],
+    [6, {t:'l',v:'Vania recibe ($)'}, {t:'f',v:'=2*B6', r:'48.000.000'}, {t:'l',v:'David'}, {t:'f',v:'=C6/B2*100', r:'20,00%'}],
+  ];
+  renderSS('spreadsheet2', rows);
+}
+
+function renderSS(id, rows) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = '';
+  rows.forEach(row => {
+    const [num, ...cells] = row;
+    const numDiv = document.createElement('div');
+    numDiv.className = 'cell row-num'; numDiv.textContent = num;
+    el.appendChild(numDiv);
+    cells.forEach(cell => {
+      const div = document.createElement('div');
+      if (cell.t === 'h') { div.className = 'cell header-cell'; div.textContent = cell.v; }
+      else if (cell.t === 'f') {
+        div.className = 'cell formula-cell';
+        div.innerHTML = `<span style="opacity:0.6">${cell.v}</span><br><span style="color:var(--accent2)">${cell.r||''}</span>`;
+      }
+      else if (cell.t === 'd') { div.className = 'cell result-cell'; div.textContent = cell.v; }
+      else { div.className = 'cell label-cell'; div.textContent = cell.v; }
+      el.appendChild(div);
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildSpreadsheet1();
+  buildSpreadsheet2();
+});
+// Also run immediately in case DOM is already ready
+buildSpreadsheet1();
+buildSpreadsheet2();
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+// ── Segment simulator ──
+function updateSegment() {
+  const masa = parseFloat(document.getElementById('masaInput').value) || 30894572;
+  const n    = parseInt(document.getElementById('hijosRange').value);
+  document.getElementById('hijosVal').textContent = n;
+
+  const visual = document.getElementById('segVisual');
+  const eq     = document.getElementById('segEq');
+  const res    = document.getElementById('segResult');
+
+  let parts = [];
+  let x, widowAmt, childAmt;
+
+  if (n === 1) {
+    x = masa / 2;
+    widowAmt = x; childAmt = x;
+    parts.push({ label: 'Cónyuge', w: 50, cls: 'widow' });
+    parts.push({ label: 'Hijo/a', w: 50, cls: 'child' });
+
+    eq.innerHTML = `Ecuación: <em>x + x = ${masa.toLocaleString('es-CL')} &nbsp;→&nbsp; 2x = ${masa.toLocaleString('es-CL')}</em>`;
+    res.innerHTML = `✓ Cónyuge: <strong>$${Math.round(widowAmt).toLocaleString('es-CL')}</strong> &nbsp;|&nbsp; Hijo/a: <strong>$${Math.round(childAmt).toLocaleString('es-CL')}</strong>`;
+  } else {
+    const divisor = n + 2;
+    x = masa / divisor;
+    widowAmt = 2 * x; childAmt = x;
+    const widowPct = (widowAmt / masa) * 100;
+    const protCheck = widowPct >= 25;
+
+    // Check 25% floor
+    if (!protCheck) {
+      widowAmt = masa * 0.25;
+      childAmt = (masa - widowAmt) / n;
+    }
+
+    const wPct = (widowAmt / masa) * 100;
+    const cPct = (childAmt / masa) * 100;
+
+    parts.push({ label: `Cónyuge (${wPct.toFixed(1)}%)`, w: wPct, cls: 'widow' });
+    for (let i = 0; i < n; i++) {
+      parts.push({ label: `Hijo ${i+1} (${cPct.toFixed(1)}%)`, w: cPct, cls: 'child' });
+    }
+
+    eq.innerHTML = `Ecuación: <em>(${n}+2)·x = ${masa.toLocaleString('es-CL')} &nbsp;→&nbsp; x = ${Math.round(childAmt).toLocaleString('es-CL')}</em>`;
+    res.innerHTML = `✓ Cónyuge: <strong>$${Math.round(widowAmt).toLocaleString('es-CL')}</strong> (${wPct.toFixed(1)}%) &nbsp;|&nbsp; Cada hijo/a: <strong>$${Math.round(childAmt).toLocaleString('es-CL')}</strong> (${cPct.toFixed(1)}%)` + (protCheck ? '' : ' <span style="color:var(--accent4)">⚠ Aplicó protección 25%</span>');
+  }
+
+  visual.innerHTML = parts.map(p =>
+    `<div class="seg-part ${p.cls}" style="width:${p.w}%">${p.w > 8 ? p.label : ''}</div>`
+  ).join('');
+}
+
+document.getElementById('masaInput').addEventListener('input', updateSegment);
+document.getElementById('hijosRange').addEventListener('input', updateSegment);
+updateSegment();
+</script>
+</body>
+</html>
